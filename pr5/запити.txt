@@ -1,0 +1,71 @@
+ПР5 MongoDB Atlas - Охріменко В.О., КН-23-1, варіант 8
+cloud-practice-5 / CloudLab5 / cloud_lab.projects
+вставка 8 документів: документи.json
+
+ФІЛЬТРИ
+{ "status": "active" }
+{ "priority": { "$gte": 2 } }
+{ "resources.requests": { "$gt": 1000 } }
+{ "tags": "database" }
+{ "$and": [ { "status": "active" }, { "priority": { "$gte": 2 } } ] }
+
+sort        { "students": -1 }
+projection  { "title": 1, "platform": 1, "students": 1, "_id": 0 }
+
+CREATE
+{ "title": "Backup Monitor", "platform": "MongoDB Atlas", "serviceType": "monitoring", "status": "draft", "students": 2, "priority": 2, "public": false, "tags": ["backup", "monitoring"], "resources": {"requests": 300, "runtimeMinutes": 0}, "owner": "team-5" }
+
+UPDATE (вручну в редакторі)
+status: draft -> active
+priority: 2 -> 3
+перевірка { "title": "Backup Monitor" }
+
+DELETE
+{ "title": "TEMP DELETE ME", "platform": "Test", "status": "draft", "students": 0, "priority": 1 }
+після видалення { "title": "TEMP DELETE ME" } - нічого не знаходить
+
+AGGREGATION
+1. $match  { "status": "active" }
+2. $group  { "_id": "$platform", "projectsCount": { "$sum": 1 }, "totalStudents": { "$sum": "$students" }, "avgPriority": { "$avg": "$priority" } }
+3. $sort   { "projectsCount": -1 }
+
+INDEX  status_1  ->  { "status": 1 }
+
+
+-------- варіант 8 --------
+групування за serviceType + сума requests
+
+$group
+{
+  "_id": "$serviceType",
+  "sumRequests": { "$sum": "$resources.requests" }
+}
+$sort
+{ "sumRequests": -1 }
+
+
+-------- захист, варіант 2 --------
+1) { "tags": "database" }   (порахувати скільки документів)
+
+2) { "status": "active", "tags": "database", "students": { "$gte": 4 } }
+
+3) новий документ
+{
+  "title": "Vector Search Demo",
+  "platform": "MongoDB Atlas",
+  "serviceType": "database",
+  "status": "draft",
+  "students": 4,
+  "priority": 2,
+  "public": false,
+  "tags": ["mongodb", "search", "ai"],
+  "resources": { "requests": 980, "runtimeMinutes": 0 }
+}
+
+4) редагую: в tags додаю "cloud", status draft -> active
+   пошук { "tags": "cloud" }
+
+5) pipeline
+$match  { "status": "active" }
+$group  { "_id": "$serviceType", "projectsCount": { "$sum": 1 }, "totalStudents": { "$sum": "$students" }, "avgPriority": { "$avg": "$priority" } }
+$sort   { "totalStudents": -1 }

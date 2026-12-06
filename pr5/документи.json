@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Static Portfolio",
+    "platform": "GitHub Pages",
+    "serviceType": "hosting",
+    "status": "active",
+    "students": 3,
+    "priority": 2,
+    "public": true,
+    "tags": ["html", "css", "static"],
+    "resources": {"requests": 950, "runtimeMinutes": 0}
+  },
+  {
+    "title": "Serverless API",
+    "platform": "Cloudflare Workers",
+    "serviceType": "serverless",
+    "status": "active",
+    "students": 4,
+    "priority": 3,
+    "public": true,
+    "tags": ["javascript", "api", "serverless"],
+    "resources": {"requests": 1800, "runtimeMinutes": 220}
+  },
+  {
+    "title": "Tasks Database",
+    "platform": "Supabase",
+    "serviceType": "database",
+    "status": "active",
+    "students": 5,
+    "priority": 3,
+    "public": false,
+    "tags": ["postgresql", "sql", "database"],
+    "resources": {"requests": 720, "runtimeMinutes": 0}
+  },
+  {
+    "title": "NoSQL Catalog",
+    "platform": "MongoDB Atlas",
+    "serviceType": "database",
+    "status": "active",
+    "students": 4,
+    "priority": 2,
+    "public": false,
+    "tags": ["mongodb", "nosql", "database"],
+    "resources": {"requests": 1350, "runtimeMinutes": 0}
+  },
+  {
+    "title": "Image Processor",
+    "platform": "Cloudflare Workers",
+    "serviceType": "serverless",
+    "status": "draft",
+    "students": 2,
+    "priority": 1,
+    "public": false,
+    "tags": ["javascript", "images"],
+    "resources": {"requests": 410, "runtimeMinutes": 85}
+  },
+  {
+    "title": "Research Dashboard",
+    "platform": "GitHub Pages",
+    "serviceType": "hosting",
+    "status": "paused",
+    "students": 6,
+    "priority": 2,
+    "public": true,
+    "tags": ["dashboard", "static"],
+    "resources": {"requests": 560, "runtimeMinutes": 0}
+  },
+  {
+    "title": "Student Portal",
+    "platform": "Supabase",
+    "serviceType": "database",
+    "status": "active",
+    "students": 8,
+    "priority": 3,
+    "public": false,
+    "tags": ["postgresql", "auth", "database"],
+    "resources": {"requests": 2100, "runtimeMinutes": 0}
+  },
+  {
+    "title": "IoT Events",
+    "platform": "MongoDB Atlas",
+    "serviceType": "database",
+    "status": "draft",
+    "students": 3,
+    "priority": 3,
+    "public": false,
+    "tags": ["mongodb", "iot", "events"],
+    "resources": {"requests": 2450, "runtimeMinutes": 0}
+  }
+] 
