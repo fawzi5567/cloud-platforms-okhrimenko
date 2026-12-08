@@ -17,5 +17,3 @@
 - Пр3 – Worker: https://cloud-api-okhrimenko.ohrimenko-valeri.workers.dev
 - Пр6 – застосунок: https://fawzi5567.github.io/cloud-practice-6/ (репозиторій: https://github.com/fawzi5567/cloud-practice-6)
 - Пр6 – API: https://cloud-practice-6-api.ohrimenko-valeri.workers.dev/api/tasks
-
-Усі дані в базах навчальні. Ключі і паролі в репозиторій не потрапили: ключ Supabase зберігається тільки як Secret у налаштуваннях Worker.
